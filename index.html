@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Спасибо за вечер</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Philosopher:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ember: #c45c2a;
+      --sky: #87ceeb;
+      --sky-light: #b8e8ff;
+      --sky-deep: #6bb8d9;
+      --night: #0d2840;
+      --sea-deep: #01579b;
+      --sea-mid: #0277bd;
+      --sea-bright: #29b6f6;
+      --foam: #e1f5fe;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Source Serif 4", Georgia, serif;
+      color: var(--night);
+      overflow-x: hidden;
+      background-color: var(--sky);
+    }
+
+    /* Живой небесный градиент */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 120% 80% at 50% -10%, rgba(255, 255, 255, 0.55), transparent 45%),
+        radial-gradient(ellipse 90% 60% at 100% 20%, rgba(147, 216, 255, 0.5), transparent 55%),
+        radial-gradient(ellipse 70% 50% at 0% 70%, rgba(100, 200, 230, 0.35), transparent 50%),
+        radial-gradient(ellipse 60% 45% at 80% 85%, rgba(79, 195, 247, 0.2), transparent 45%),
+        linear-gradient(185deg, #d4f0ff 0%, #87ceeb 38%, #5ec4e8 72%, #4db6d6 100%);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 400% 400%;
+      background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 50%;
+      animation: skyBreathe 18s ease-in-out infinite;
+    }
+
+    @keyframes skyBreathe {
+      0%, 100% {
+        background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 40%;
+        filter: saturate(1) brightness(1);
+      }
+      33% {
+        background-position: 0% 0%, 5% 3%, -4% 2%, 2% 0%, 100% 60%;
+        filter: saturate(1.08) brightness(1.03);
+      }
+      66% {
+        background-position: 0% 0%, -3% -2%, 6% -4%, -2% 3%, 50% 30%;
+        filter: saturate(0.98) brightness(1.02);
+      }
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: 0.45;
+      animation: blobDrift 25s ease-in-out infinite;
+    }
+
+    .ambient-blob:nth-child(1) {
+      width: min(90vw, 420px);
+      height: min(90vw, 420px);
+      top: -8%;
+      left: -15%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(179, 229, 252, 0.3) 45%, transparent 70%);
+      animation-duration: 28s;
+    }
+
+    .ambient-blob:nth-child(2) {
+      width: min(70vw, 320px);
+      height: min(70vw, 320px);
+      top: 35%;
+      right: -12%;
+      background: radial-gradient(circle, rgba(129, 212, 250, 0.55) 0%, rgba(41, 182, 246, 0.2) 50%, transparent 65%);
+      animation-duration: 22s;
+      animation-delay: -8s;
+    }
+
+    .ambient-blob:nth-child(3) {
+      width: min(100vw, 500px);
+      height: min(100vw, 500px);
+      bottom: -20%;
+      left: 10%;
+      background: radial-gradient(circle, rgba(224, 247, 250, 0.5) 0%, rgba(79, 195, 247, 0.15) 55%, transparent 70%);
+      animation-duration: 32s;
+      animation-delay: -4s;
+    }
+
+    @keyframes blobDrift {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(4%, 3%) scale(1.05); }
+      50% { transform: translate(-3%, 5%) scale(0.96); }
+      75% { transform: translate(2%, -4%) scale(1.02); }
+    }
+
+    .ambient-glint {
+      position: absolute;
+      top: -20%;
+      left: -30%;
+      width: 80%;
+      height: 55%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.03) 40%,
+        rgba(255, 255, 255, 0.12) 50%,
+        rgba(255, 255, 255, 0.03) 60%,
+        transparent 100%
+      );
+      transform: skewX(-12deg);
+      animation: glintSweep 14s ease-in-out infinite;
+    }
+
+    @keyframes glintSweep {
+      0%, 100% { transform: skewX(-12deg) translateX(-15%); opacity: 0.4; }
+      50% { transform: skewX(-12deg) translateX(25%); opacity: 0.85; }
+    }
+
+    .bubbles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bubble {
+      position: absolute;
+      bottom: -5vh;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.08) 45%, transparent 65%);
+      box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.4);
+      animation: bubbleRise linear infinite;
+    }
+
+    @keyframes bubbleRise {
+      0% {
+        transform: translateY(0) translateX(0) scale(1);
+        opacity: 0;
+      }
+      8% { opacity: 0.65; }
+      92% { opacity: 0.5; }
+      100% {
+        transform: translateY(-115vh) translateX(var(--drift)) scale(0.85);
+        opacity: 0;
+      }
+    }
+
+    .tile-band {
+      height: 48px;
+      background: linear-gradient(90deg, #4fc3f7 0%, #29b6f6 35%, #039be5 70%, #0277bd 100%);
+      position: relative;
+      box-shadow: 0 2px 12px rgba(1, 87, 155, 0.25);
+      animation: bandShimmer 6s ease-in-out infinite;
+    }
+
+    @keyframes bandShimmer {
+      0%, 100% { filter: brightness(1) saturate(1); }
+      50% { filter: brightness(1.12) saturate(1.15); }
+    }
+
+    .tile-band::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath fill='none' stroke='%23ffffff22' stroke-width='1' d='M0 16h32M16 0v32'/%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 9rem;
+      position: relative;
+    }
+
+    h1 {
+      font-family: "Philosopher", serif;
+      font-weight: 700;
+      font-size: clamp(1.65rem, 5vw, 2.15rem);
+      text-align: center;
+      line-height: 1.25;
+      margin-bottom: 0.35rem;
+      background: linear-gradient(
+        120deg,
+        #0d2840 0%,
+        #1565c0 25%,
+        #0277bd 50%,
+        #1565c0 75%,
+        #0d2840 100%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: titleShine 10s ease-in-out infinite, fadeInUp 1s ease both;
+      filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.7));
+    }
+
+    @keyframes titleShine {
+      0%, 100% { background-position: 0% center; }
+      50% { background-position: 100% center; }
+    }
+
+    .sub {
+      font-family: "Caveat", cursive;
+      font-size: clamp(1.35rem, 4vw, 1.75rem);
+      text-align: center;
+      color: #1565c0;
+      margin-bottom: 1.75rem;
+      animation: fadeInUp 1.2s ease 0.2s both;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Иллюминатор: металл + стекло, без золота */
+    .photo-stage {
+      position: relative;
+      margin: 0 auto 1.75rem;
+      max-width: 280px;
+      animation: floatPhoto 5s ease-in-out infinite;
+    }
+
+    @keyframes floatPhoto {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .porthole {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 50%;
+      padding: 14px;
+      background:
+        conic-gradient(from 200deg at 50% 50%, #0d47a1 0deg, #1565c0 80deg, #0d47a1 160deg, #0277bd 240deg, #01579b 360deg);
+      box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.25),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.35),
+        0 12px 28px rgba(13, 71, 161, 0.4),
+        0 4px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .porthole::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .porthole-bolts {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .porthole-bolts span {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #b0bec5, #546e7a 60%, #37474f);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 2px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .porthole-bolts span:nth-child(1) { top: 8px; left: 50%; transform: translateX(-50%); }
+    .porthole-bolts span:nth-child(2) { bottom: 8px; left: 50%; transform: translateX(-50%); }
+    .porthole-bolts span:nth-child(3) { left: 8px; top: 50%; transform: translateY(-50%); }
+    .porthole-bolts span:nth-child(4) { right: 8px; top: 50%; transform: translateY(-50%); }
+
+    .porthole-glass {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #0a1929;
+      box-shadow:
+        inset 0 0 0 3px rgba(1, 87, 155, 0.6),
+        inset 0 0 24px rgba(3, 155, 229, 0.15);
+      position: relative;
+    }
+
+    .porthole-glass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: linear-gradient(
+        125deg,
+        rgba(255, 255, 255, 0.2) 0%,
+        transparent 42%,
+        transparent 58%,
+        rgba(255, 255, 255, 0.06) 100%
+      );
+      pointer-events: none;
+    }
+
+    .porthole-glass img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .anchor-deco {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 2px 4px rgba(13, 71, 161, 0.25));
+      animation: anchorBob 3s ease-in-out infinite;
+    }
+
+    @keyframes anchorBob {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-4px) rotate(5deg); }
+    }
+
+    .message {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      text-align: center;
+      color: #1a2f45;
+      max-width: 42ch;
+      margin: 0 auto 1.25rem;
+      animation: fadeInUp 1s ease 0.5s both;
+    }
+
+    .message strong {
+      color: #0d47a1;
+      font-weight: 600;
+    }
+
+    .signature {
+      font-family: "Caveat", cursive;
+      font-size: 1.5rem;
+      text-align: center;
+      color: #1565c0;
+      animation: fadeInUp 1s ease 0.8s both;
+    }
+
+    /* Шашлык: убегает от курсора */
+    .shashlyk-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 1.5rem 0 0.5rem;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .shashlyk-hint {
+      font-family: "Caveat", cursive;
+      font-size: clamp(1.15rem, 3.8vw, 1.45rem);
+      color: #0d47a1;
+      text-align: center;
+      max-width: 34ch;
+      line-height: 1.35;
+      margin: 0 0 0.35rem;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+      animation: hintPulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes hintPulse {
+      0%, 100% { opacity: 0.88; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.02); }
+    }
+
+    .shashlyk-hint kbd {
+      font-family: inherit;
+      padding: 0.1em 0.35em;
+      border-radius: 6px;
+      border: 1px dashed rgba(2, 119, 189, 0.45);
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .shashlyk-arena {
+      position: relative;
+      width: 100%;
+      min-height: min(240px, 42vw);
+      height: clamp(200px, 38vw, 280px);
+      max-width: 100%;
+      touch-action: manipulation;
+    }
+
+    .shashlyk-btn {
+      position: absolute;
+      left: 0;
+      top: 0;
+      margin: 0;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 0;
+      line-height: 0;
+      transition: left 0.14s ease-out, top 0.14s ease-out, filter 0.2s ease;
+      will-change: left, top;
+    }
+
+    .shashlyk-btn.is-keyboard-focus {
+      transition: left 0.25s ease, top 0.25s ease, filter 0.2s ease;
+    }
+
+    .shashlyk-btn img {
+      max-width: min(200px, 72vw);
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 6px 14px rgba(13, 71, 161, 0.3));
+      animation: shashIdle 2.6s ease-in-out infinite;
+    }
+
+    .shashlyk-arena:hover .shashlyk-btn img {
+      animation-play-state: paused;
+    }
+
+    @keyframes shashIdle {
+      0%, 100% { transform: rotate(-2deg) translateY(0); }
+      50% { transform: rotate(2deg) translateY(-3px); }
+    }
+
+    .shashlyk-btn:active img {
+      transform: scale(0.96);
+      animation: none;
+    }
+
+    .shashlyk-btn:focus-visible {
+      outline: 3px solid #0277bd;
+      outline-offset: 6px;
+      border-radius: 12px;
+    }
+
+    .shashlyk-btn:focus-visible img {
+      animation: none;
+    }
+
+    @media (pointer: coarse) {
+      .shashlyk-btn img {
+        animation: shashIdle 2s ease-in-out infinite;
+      }
+    }
+
+    .yum-msg {
+      font-family: "Caveat", cursive;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      color: #0d47a1;
+      text-align: center;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+      opacity: 0;
+      transform: scale(0.4) rotate(-8deg);
+      pointer-events: none;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .yum-msg.is-visible {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+      pointer-events: auto;
+      max-height: 80px;
+      animation: yumPop 0.75s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+    }
+
+    @keyframes yumPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.2) rotate(-12deg) translateY(20px);
+      }
+      55% {
+        opacity: 1;
+        transform: scale(1.12) rotate(3deg) translateY(0);
+      }
+      80% {
+        transform: scale(0.96) rotate(-1deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    /* Волны — насыщенный морской синий + пена */
+    .waves {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 140px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .waves svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .wave-layer {
+      animation: waveMove 10s ease-in-out infinite;
+    }
+
+    .wave-layer.w2 {
+      animation-duration: 13s;
+      animation-delay: -2s;
+    }
+
+    .wave-layer.w3 {
+      animation-duration: 16s;
+      animation-delay: -5s;
+    }
+
+    @keyframes waveMove {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-4%); }
+    }
+
+    .content-z {
+      position: relative;
+      z-index: 3;
+    }
+
+    .haze {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse 55% 45% at 15% 85%, rgba(255, 255, 255, 0.14), transparent),
+        radial-gradient(ellipse 45% 40% at 90% 75%, rgba(79, 195, 247, 0.14), transparent),
+        radial-gradient(ellipse 80% 50% at 50% 50%, transparent 40%, rgba(135, 206, 235, 0.06) 100%);
+      animation: hazeDrift 22s ease-in-out infinite;
+    }
+
+    @keyframes hazeDrift {
+      0%, 100% {
+        opacity: 0.82;
+        transform: scale(1) translate(0, 0);
+      }
+      33% {
+        opacity: 0.95;
+        transform: scale(1.015) translate(0.5%, -0.3%);
+      }
+      66% {
+        opacity: 0.88;
+        transform: scale(1.008) translate(-0.4%, 0.2%);
+      }
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      transform: translateZ(0);
+    }
+
+    /* Круглые: мягкое мерцание */
+    .star--dot {
+      background: radial-gradient(circle, #fff 0%, rgba(255, 255, 255, 0.85) 40%, transparent 70%);
+      box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.75), 0 0 16px 4px rgba(179, 229, 252, 0.4);
+      animation: twinkleDot var(--tw-dur, 3.2s) ease-in-out infinite;
+      animation-delay: var(--tw-delay, 0s);
+    }
+
+    @keyframes twinkleDot {
+      0%, 100% {
+        opacity: 0.15;
+        transform: scale(0.35);
+      }
+      25% {
+        opacity: 0.95;
+        transform: scale(1.05);
+      }
+      50% {
+        opacity: 0.4;
+        transform: scale(0.75);
+      }
+      75% {
+        opacity: 1;
+        transform: scale(1.1);
+      }
+    }
+
+    /* Двойная вспышка */
+    .star--pulse {
+      background: #fff;
+      box-shadow: 0 0 10px 3px rgba(255, 255, 255, 0.95), 0 0 20px 6px rgba(129, 212, 250, 0.5);
+      animation: twinklePulse var(--tw-dur, 4.5s) ease-in-out infinite;
+      animation-delay: var(--tw-delay, 0s);
+    }
+
+    @keyframes twinklePulse {
+      0%, 100% { opacity: 0.2; transform: scale(0.5); }
+      15% { opacity: 1; transform: scale(1.15); }
+      30% { opacity: 0.35; transform: scale(0.7); }
+      45% { opacity: 0.9; transform: scale(1.05); }
+      60%, 90% { opacity: 0.25; transform: scale(0.55); }
+    }
+
+    /* Крестик-искра ✦ */
+    .star--sparkle {
+      background: transparent;
+      box-shadow: none;
+      animation: twinkleSparkle var(--tw-dur, 3.8s) ease-in-out infinite;
+      animation-delay: var(--tw-delay, 0s);
+    }
+
+    .star--sparkle::before,
+    .star--sparkle::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      background: linear-gradient(90deg, transparent, #fff, transparent);
+      border-radius: 2px;
+    }
+
+    .star--sparkle::before {
+      width: 100%;
+      height: 20%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.9);
+    }
+
+    .star--sparkle::after {
+      width: 20%;
+      height: 100%;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(180deg, transparent, #fff, transparent);
+      box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.9);
+    }
+
+    @keyframes twinkleSparkle {
+      0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.4) rotate(0deg);
+      }
+      40% {
+        opacity: 1;
+        transform: scale(1) rotate(72deg);
+      }
+      55% {
+        opacity: 0.5;
+        transform: scale(0.65) rotate(90deg);
+      }
+      70% {
+        opacity: 0.95;
+        transform: scale(1.05) rotate(180deg);
+      }
+    }
+
+    .shooting {
+      position: fixed;
+      height: 2px;
+      border-radius: 2px;
+      opacity: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.2), transparent);
+      box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.55);
+    }
+
+    .shooting--a {
+      width: 90px;
+      top: 14%;
+      left: 8%;
+      transform: rotate(-32deg);
+      animation: shootA 10s ease-in-out infinite;
+    }
+
+    .shooting--b {
+      width: 70px;
+      top: 26%;
+      left: 48%;
+      transform: rotate(-24deg);
+      animation: shootB 13s ease-in-out infinite;
+      animation-delay: -6s;
+    }
+
+    @keyframes shootA {
+      0%, 82%, 100% {
+        opacity: 0;
+        transform: rotate(-32deg) translate(-30px, 0);
+      }
+      86% {
+        opacity: 1;
+        transform: rotate(-32deg) translate(0, 0);
+      }
+      92% {
+        opacity: 0;
+        transform: rotate(-32deg) translate(140px, -20px);
+      }
+    }
+
+    @keyframes shootB {
+      0%, 78%, 100% {
+        opacity: 0;
+        transform: rotate(-24deg) translate(-20px, 0);
+      }
+      84% {
+        opacity: 0.95;
+        transform: rotate(-24deg) translate(30px, 0);
+      }
+      90% {
+        opacity: 0;
+        transform: rotate(-24deg) translate(160px, -15px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body::before,
+      .ambient-blob,
+      .ambient-glint,
+      .bubble,
+      .shooting,
+      .tile-band,
+      h1,
+      .star {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-blob"></div>
+    <div class="ambient-blob"></div>
+    <div class="ambient-blob"></div>
+    <div class="ambient-glint"></div>
+  </div>
+  <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+
+  <div class="haze" aria-hidden="true"></div>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="shooting shooting--a" aria-hidden="true"></div>
+  <div class="shooting shooting--b" aria-hidden="true"></div>
+
+  <div class="tile-band"></div>
+
+  <div class="wrap content-z">
+    <h1>Спасибо за ужин</h1>
+    <p class="sub">Шашлык был очень вкусным, а вечер хорошим)</p>
+
+    <div class="photo-stage">
+      <div class="porthole">
+        <div class="porthole-bolts" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="porthole-glass">
+          <img src="5240161900341957286.jpg" alt="Ты — лучший капитан этого вечера" width="600" />
+        </div>
+      </div>
+    </div>
+
+    <div class="shashlyk-block">
+      <p class="shashlyk-hint" id="shashlykHint">
+        Попробуй <kbd>кликнуть</kbd> на шашлык
+      </p>
+      <div class="shashlyk-arena" id="shashlykArena">
+        <button
+          type="button"
+          class="shashlyk-btn"
+          id="shashlykBtn"
+          aria-label="Поймай шашлык и нажми — появится благодарность"
+          aria-describedby="shashlykHint"
+        >
+          <img src="shashlyk.png" alt="" width="400" />
+        </button>
+      </div>
+      <p class="yum-msg" id="yumMsg" role="status" aria-live="polite" hidden></p>
+    </div>
+
+    <div class="anchor-deco" aria-hidden="true">⚓</div>
+
+  </div>
+
+  <div class="waves" aria-hidden="true">
+    <svg viewBox="0 0 1440 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="deepSea" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#0277bd" />
+          <stop offset="50%" style="stop-color:#01579b" />
+          <stop offset="100%" style="stop-color:#003c6e" />
+        </linearGradient>
+        <linearGradient id="midSea" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#29b6f6" />
+          <stop offset="100%" style="stop-color:#0288d1" />
+        </linearGradient>
+        <linearGradient id="foamLine" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#ffffff00" />
+          <stop offset="50%" style="stop-color:#ffffffcc" />
+          <stop offset="100%" style="stop-color:#ffffff00" />
+        </linearGradient>
+      </defs>
+      <!-- Задний слой — глубина -->
+      <path
+        class="wave-layer w3"
+        fill="url(#deepSea)"
+        d="M0,100 Q180,130 360,95 T720,105 T1080,90 T1440,100 L1440,160 L0,160 Z"
+      />
+      <!-- Средний слой -->
+      <path
+        class="wave-layer w2"
+        fill="url(#midSea)"
+        opacity="0.92"
+        d="M0,115 Q200,85 400,110 T800,100 T1200,115 T1440,105 L1440,160 L0,160 Z"
+      />
+      <!-- Передний слой + светлая кромка «пены» -->
+      <path
+        class="wave-layer"
+        fill="#039be5"
+        d="M0,125 Q240,100 480,128 T960,118 T1440,128 L1440,160 L0,160 Z"
+      />
+      <path
+        class="wave-layer"
+        fill="none"
+        stroke="url(#foamLine)"
+        stroke-width="4"
+        stroke-linecap="round"
+        opacity="0.85"
+        d="M0,122 Q200,108 400,124 T800,116 T1200,126 T1440,120"
+      />
+    </svg>
+  </div>
+
+  <script>
+    (function () {
+      var stars = document.getElementById("stars");
+      var kinds = ["star--dot", "star--dot", "star--pulse", "star--sparkle"];
+      if (stars) {
+        var n = 56;
+        for (var i = 0; i < n; i++) {
+          var s = document.createElement("span");
+          var kind = kinds[(Math.random() * kinds.length) | 0];
+          s.className = "star " + kind;
+          s.style.left = Math.random() * 100 + "%";
+          s.style.top = Math.random() * 62 + "%";
+          var size = kind === "star--sparkle" ? 8 + Math.random() * 10 : 2 + Math.random() * 5;
+          s.style.width = size + "px";
+          s.style.height = size + "px";
+          var base = 2.4 + Math.random() * 4.2;
+          if (Math.random() > 0.72) base *= 1.55;
+          s.style.setProperty("--tw-dur", base.toFixed(2) + "s");
+          s.style.setProperty("--tw-delay", (Math.random() * 5).toFixed(2) + "s");
+          stars.appendChild(s);
+        }
+      }
+
+      var bubbles = document.getElementById("bubbles");
+      if (bubbles) {
+        for (var b = 0; b < 22; b++) {
+          var el = document.createElement("span");
+          el.className = "bubble";
+          var w = 6 + Math.random() * 20;
+          el.style.width = w + "px";
+          el.style.height = w + "px";
+          el.style.left = Math.random() * 100 + "%";
+          el.style.setProperty("--drift", (Math.random() * 80 - 40 | 0) + "px");
+          el.style.animationDuration = (11 + Math.random() * 14).toFixed(1) + "s";
+          el.style.animationDelay = (Math.random() * -25).toFixed(1) + "s";
+          bubbles.appendChild(el);
+        }
+      }
+
+      var btn = document.getElementById("shashlykBtn");
+      var arena = document.getElementById("shashlykArena");
+      var msg = document.getElementById("yumMsg");
+      if (!btn || !msg || !arena) return;
+
+      var text = "Спасибо, было вкусно!";
+      var pos = { x: 0, y: 0 };
+      var fleeRaf = 0;
+      var coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function getBounds() {
+        var aw = arena.clientWidth;
+        var ah = arena.clientHeight;
+        var bw = btn.offsetWidth;
+        var bh = btn.offsetHeight;
+        return { aw: aw, ah: ah, bw: bw, bh: bh };
+      }
+
+      function clamp() {
+        var b = getBounds();
+        pos.x = Math.max(0, Math.min(b.aw - b.bw, pos.x));
+        pos.y = Math.max(0, Math.min(b.ah - b.bh, pos.y));
+      }
+
+      function applyPos() {
+        btn.style.left = pos.x + "px";
+        btn.style.top = pos.y + "px";
+      }
+
+      function centerBtn() {
+        var b = getBounds();
+        if (b.bw === 0 || b.bh === 0) return;
+        pos.x = (b.aw - b.bw) / 2;
+        pos.y = (b.ah - b.bh) / 2;
+        clamp();
+        applyPos();
+      }
+
+      function fleeFrom(clientX, clientY) {
+        if (document.activeElement === btn) return;
+        var rect = btn.getBoundingClientRect();
+        var cx = rect.left + rect.width / 2;
+        var cy = rect.top + rect.height / 2;
+        var dx = cx - clientX;
+        var dy = cy - clientY;
+        var dist = Math.hypot(dx, dy);
+        var radius = coarsePointer ? 72 : 105;
+        var step = coarsePointer ? 22 : 38;
+        if (dist >= radius || dist < 1) return;
+        var nx = dx / dist;
+        var ny = dy / dist;
+        pos.x += nx * step;
+        pos.y += ny * step;
+        clamp();
+        applyPos();
+      }
+
+      function onMouseMove(e) {
+        if (fleeRaf) return;
+        fleeRaf = requestAnimationFrame(function () {
+          fleeRaf = 0;
+          fleeFrom(e.clientX, e.clientY);
+        });
+      }
+
+      function onTouchMove(e) {
+        if (!coarsePointer) return;
+        if (e.touches.length !== 1) return;
+        var t = e.touches[0];
+        if (fleeRaf) return;
+        fleeRaf = requestAnimationFrame(function () {
+          fleeRaf = 0;
+          fleeFrom(t.clientX, t.clientY);
+        });
+      }
+
+      function scheduleCenter() {
+        requestAnimationFrame(centerBtn);
+      }
+
+      scheduleCenter();
+      window.addEventListener("resize", scheduleCenter);
+
+      var shImg = btn.querySelector("img");
+      if (shImg && !shImg.complete) {
+        shImg.addEventListener("load", scheduleCenter);
+      }
+
+      if (!reduceMotion && !coarsePointer) {
+        document.addEventListener("mousemove", onMouseMove, { passive: true });
+      } else if (!reduceMotion && coarsePointer) {
+        arena.addEventListener("touchmove", onTouchMove, { passive: true });
+      }
+
+      var hintEl = document.getElementById("shashlykHint");
+      if (reduceMotion && hintEl) {
+        hintEl.textContent = "Нажми на шашлык — появится благодарность";
+      }
+
+      btn.addEventListener("focus", function () {
+        btn.classList.add("is-keyboard-focus");
+        centerBtn();
+      });
+      btn.addEventListener("blur", function () {
+        btn.classList.remove("is-keyboard-focus");
+      });
+
+      function showYum() {
+        msg.removeAttribute("hidden");
+        msg.textContent = text;
+        msg.classList.remove("is-visible");
+        void msg.offsetWidth;
+        msg.classList.add("is-visible");
+      }
+
+      btn.addEventListener("click", showYum);
+    })();
+  </script>
+</body>
+</html>
